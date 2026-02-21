@@ -1,7 +1,7 @@
 {
-  "name": "todo-list",
+  "name": "battleship",
   "version": "1.0.0",
-  "description": "A simple todolist web app utilizing the web storage api and webpack",
+  "description": "Web based version of the commonly known strategy guessing game, 'Battleship'",
   "main": "index.js",
   "scripts": {
     "test": "jest",
@@ -12,16 +12,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/slacker498/todo-list.git"
+    "url": "git+https://github.com/slacker498/battleship.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "module",
   "bugs": {
-    "url": "https://github.com/slacker498/todo-list/issues"
+    "url": "https://github.com/slacker498/battleship/issues"
   },
-  "homepage": "https://github.com/slacker498/todo-list#readme",
+  "homepage": "https://github.com/slacker498/battleship#readme",
   "devDependencies": {
     "@babel/preset-env": "^7.29.0",
     "css-loader": "^7.1.3",
