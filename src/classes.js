@@ -59,7 +59,7 @@ class Gameboard {
                 (c2-c1 != this.ships[ship].length - 1)
             ) throw RangeError("Invalid coordinates! Out of range!");
             for (let i = 0; i < this.ships[ship].length; i++) {
-                if (this.board[r1+i][c1].visited) throw Error('A ship has already been placed in the range of the given coordinates');
+                if (this.board[r1][c1+i].visited) throw Error('A ship has already been placed in the range of the given coordinates');
             }
         }
         if (c1 == c2) {
@@ -68,7 +68,7 @@ class Gameboard {
                 (r2-r1 != this.ships[ship].length - 1)
             ) throw RangeError("Invalid coordinates! Out of range!");
             for (let i = 0; i < this.ships[ship].length; i++) {
-                if (this.board[r1][c1+i].visited) throw Error('A ship has already been placed in the range of the given coordinates');
+                if (this.board[r1+i][c1].visited) throw Error('A ship has already been placed in the range of the given coordinates');
             }
         }
 

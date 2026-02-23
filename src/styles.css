@@ -9,7 +9,7 @@ body {
     flex-direction: column;
     justify-content: space-between;
     margin: 0;
-
+    position: relative;
 }
 
 nav {
@@ -56,11 +56,22 @@ img, svg {
 }
 
 .main .board {
+    margin-left: 5px;
+    margin-right: 5px;
     border: 1px solid rgb(66, 66, 66);
     display: grid;
     grid-template: repeat(10, 1fr) / repeat(10, 1fr);
-    width: 28rem;
-    height: 28rem;
+    width: 28em;
+    height: 28em;
+}
+
+/* Smartphones (portrait) ----------- */
+@media only screen 
+and (max-width : 400px) {
+  /* Styles */
+  .main .board {
+    width: 20em;
+}
 }
 
 .main .board > div {
@@ -83,7 +94,28 @@ button {
     background-color: green;
 }
 
+#reset-btn,
+#cancel-dialog {
+    background-color: red;
+}
+
 #help a {
     text-decoration: none;
     color: white;
+}
+
+dialog {
+    position: absolute;
+    margin: auto;
+    margin-top: 40vh;
+    background: white;
+    border-radius: 5px;
+    border: 0;
+
+}
+
+dialog div p {
+    text-align: center;
+    color: green;
+    font-size: small;
 }
