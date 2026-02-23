@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="dc480aabcbe5abc3bd5e.png" type="image/x-icon">
+    <title>BattleShip (Classic)</title>
+<script defer src="main.js"></script></head>
+<body>
+    <nav>
+        <span>
+            <img src="1788a214ee829b5956aa.png" alt="BattleShip icon">
+            <h1>Battleship</h1>
+        </span>
+        <span class="current-player">
+            <p>Current player: </p>
+            <p id="current-player"></p>
+        </span>
+        <span class="buttons">
+            <button id="new-game">New Game</button>
+            <button id="reset-btn">Reset</button>
+            <button id="help"><a href="https://www.youtube.com/watch?v=RY4nAyRgkLo" target="_blank">Instructions</a></button>
+        </span>     
+    </nav>
+    <div class="main">
+        <div class="player1">
+            <span>
+                <h1>You</h1>
+                <h2 class="winner-txt"></h2>
+            </span>
+            <div class="board"></div>
+        </div>
+        <div class="player2">
+            <span>
+                <h1>Computer</h1>
+                <h2 class="winner-txt"></h2>
+            </span>
+            <div class="board"></div>
+        </div>
+    </div>
+    <footer>
+        <p>&copy; 2026. Proudly Made in Ghana. </p>
+        <a href="https://github.com/slacker498/battleship">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>github</title><path d="M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z" /></svg>
+        </a>
+    </footer>
+     <dialog id="new-game">
+        <button id="cancel-dialog">Cancel</button>
+        <p>Choose your preferred mode</p>
+        <span>
+            <button id="game1v1">Player1 Vs Player2</button>
+            <button id="game1vc">Player1 Vs Computer</button>
+        </span>
+        <div>
+            <p>Ships are automatically randomized for each mode. To re-randomize, one has to use this dialog.</p>
+            <p>PS:// I was kinda lazy to implement a randomize button :)</p>
+        </div>
+    </dialog>
+    <dialog id="place-ships">
+        <p>Drag the ships preferrably or press the arrow button to keep your choice</p>
+        <p style="color: red;">Note:// If this is still red, the drag and drop feature has not yet been implemented. For now, just manage with the randomized boards!</p>
+        <h1>You</h1>
+        <div class="board"></div>
+        <p>PS:// Ships cannot be rotated unless randomizer provides what is preferred!</p>
+    </dialog>
+</body>
+</html>
