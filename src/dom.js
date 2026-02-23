@@ -22,7 +22,7 @@ function renderShipsOnBoard(player, DOMBoard, currPlayerP, oppDOMBoard, player1H
             
             if (obj.shipReference && !obj.hit) {
                 if (player.type != "computer") div.style.backgroundColor = "rgb(100, 157, 204)"; // disable after testing for computer
-                // if (player1.type == player2.type && player2.type == "real") div.style.backgroundColor = "white"; // enable after testing for computer
+                if (player1.type == player2.type && player2.type == "real") div.style.backgroundColor = "white"; // enable after testing for computer
             }
 
             // The ff 2 conditions only work for 2 players
@@ -273,17 +273,13 @@ function startGame1VC(player1BoardDiv, player2BoardDiv, currPlayerP, player1H1, 
 }
 
 function startGame1V1(player1BoardDiv, player2BoardDiv, currPlayerP, player1H1, player2H1) {
-    
     player1 = new Player("Player1", "real");
     player2 = new Player("Player2", "real");
+
     currPlayer = player1;
     currPlayerP.textContent = currPlayer.name;
     player1H1.textContent = player1.name;
     player2H1.textContent = player2.name;
-
-    // Remove these later
-    window.player1 = player1;
-    window.player2 = player2;
 
     player1BoardDiv.innerHTML = "";
     populateGameBoard(player1BoardDiv);
@@ -295,12 +291,59 @@ function startGame1V1(player1BoardDiv, player2BoardDiv, currPlayerP, player1H1, 
     randomizeShipPlacements(player1);
     randomizeShipPlacements(player2);
 
-    // renderShipsOnBoard(player1, player1BoardDiv, currPlayerP, player2BoardDiv);
     player1BoardDiv.innerHTML = "";
     player1H1.textContent = "";
     renderShipsOnBoard(player2, player2BoardDiv, currPlayerP, player1BoardDiv, player1H1, player2H1);
     console.log("Game is starting!");
 }
 
+async function getPlacementsFromModal(dialog, realPlayerBoard, computerPlayerBoard, currPlayerP, player1H1, player2H1) {
+    dialog.showModal();
 
-export {populateGameBoard, resetGame, startGame1VC, startGame1V1};
+    const continueBtn = document.createElement("button");
+    continueBtn.textContent = "Continue";
+    dialog.append(continueBtn);
+    const DOMBoard = dialog.querySelector("div.board");
+
+    // player1 = new Player("Player1", "real");
+    // player2 = new Player("Player2", "real");
+    // randomizeShipPlacements(player1);
+    // dialog.querySelector("h1").textContent = player1.name;
+    dialog.querySelector("h1").textContent = "Player1";
+    populateGameBoard(DOMBoard);
+    // for (let i = 0; i < 10; i++) {
+    //     for (let j = 0; j < 10; j++) { 
+    //         let obj = player1.gameboard.board[i][j];
+    //         const div = DOMBoard.querySelector(`div.coor-${i+1}${j+1}`);
+            
+    //         if (obj.shipReference && !obj.hit) {
+    //             div.style.backgroundColor = "rgb(100, 157, 204)"; 
+    //         }
+    //     }
+    // }
+    continueBtn.addEventListener("click", () => {
+        // randomizeShipPlacements(player2);
+        // dialog.querySelector("h1").textContent = player2.name;
+        dialog.querySelector("h1").textContent = "Player2";
+        populateGameBoard(DOMBoard);
+        // for (let i = 0; i < 10; i++) {
+        //     for (let j = 0; j < 10; j++) { 
+        //         let obj = player2.gameboard.board[i][j];
+        //         const div = DOMBoard.querySelector(`div.coor-${i+1}${j+1}`);
+                
+        //         if (obj.shipReference && !obj.hit) {
+        //             div.style.backgroundColor = "rgb(100, 157, 204)"; 
+        //         }
+        //     }
+        // }
+
+        continueBtn.addEventListener("click", () => {
+            dialog.close()
+            // startGame1V1(realPlayerBoard, computerPlayerBoard, currPlayerP, player1H1, player2H1);
+            continueBtn.remove();
+        });
+    });              
+}
+
+
+export {populateGameBoard, resetGame, startGame1VC, startGame1V1, getPlacementsFromModal};

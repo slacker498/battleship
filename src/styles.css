@@ -55,7 +55,7 @@ img, svg {
     justify-content: space-evenly;
 }
 
-.main .board {
+.board {
     margin-left: 5px;
     margin-right: 5px;
     border: 1px solid rgb(66, 66, 66);
@@ -74,7 +74,7 @@ and (max-width : 400px) {
 }
 }
 
-.main .board > div {
+.board > div {
     border: 1px solid rgb(66, 66, 66);
     cursor: pointer;
 }
@@ -118,4 +118,8 @@ dialog div p {
     text-align: center;
     color: green;
     font-size: small;
+}
+
+#place-ships {
+    margin-top: 0;
 }
